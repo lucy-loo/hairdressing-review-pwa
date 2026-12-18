@@ -1,0 +1,62 @@
+@import url("./coverage.css");
+
+* {box-sizing:border-box}
+:root{color:#20382f;background:#f3f6f3;font:16px/1.62 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body.app-layout{max-width:none;margin:0;padding:0 0 calc(5rem + env(safe-area-inset-bottom))}
+a{color:#215f48;text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #198061;outline-offset:2px}
+[hidden]{display:none!important}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.48}
+.skip-link{position:absolute;top:0;left:.5rem;z-index:20;background:#fff;color:#164732;padding:.75rem;transform:translateY(-120%)}
+.skip-link:focus{transform:none}
+.appbar{min-height:3.55rem;padding:.52rem max(.9rem,env(safe-area-inset-right)) .52rem max(.9rem,env(safe-area-inset-left));background:#153d31;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.app-brand{color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}
+.app-mark{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.52rem;background:#d9eee2;color:#184932;font-weight:800}
+.app-actions{display:flex;align-items:center;gap:.58rem;font-size:.74rem;white-space:nowrap;color:#d6e9df}
+.install-button{min-height:2.75rem;padding:0 .65rem;color:#fff;border:1px solid #789f8c;border-radius:.55rem;background:transparent;font-weight:650}
+.install-dialog{border:1px solid #dae8df;border-radius:1.1rem;max-width:min(25rem,calc(100% - 2rem));padding:1.18rem;color:#20382f;background:#fff}
+.install-dialog::backdrop{background:#152d2499}
+.install-dialog h2{margin:0;font-size:1.2rem}
+.install-dialog button,.search-submit{background:#185d42;color:#fff;border:0;border-radius:.6rem;padding:.45rem .85rem;font-weight:650}
+.app-main,.notes-content{width:min(100%,57rem);margin:0 auto;padding:1.1rem .88rem .25rem}
+.notes-content{width:min(100%,64rem)}
+.notes-content>header h1{font-size:clamp(1.65rem,5.5vw,2.6rem)}
+.notes-content .topic.odd-item{margin:0}
+.notes-content .odd-item>summary{color:#244d3a}
+.notes-content .odd-item .explain-body p{margin:.35rem 0}
+.notes-content .notes-toc{margin:.9rem 0 1rem}
+.bank-intro{background:#e6f1e9;border:1px solid #d3e5d9;border-radius:1rem;padding:1.15rem 1.05rem;margin-bottom:.8rem}
+.bank-intro h1{font-size:clamp(1.65rem,5.5vw,2.45rem);line-height:1.2;margin:0;color:#143e30;letter-spacing:-.02em}
+.bank-intro p{margin:.42rem 0 0;color:#4a6759;font-size:.89rem}
+.bank-tools{position:sticky;top:0;z-index:3;background:#f3f6f3;padding:.55rem 0 .48rem;border-bottom:1px solid #dce8df}
+.bank-search{display:flex;gap:.48rem}
+.bank-search input{flex:1;min-width:0;min-height:2.8rem;border:1px solid #a6bbae;border-radius:.65rem;background:#fff;padding:.5rem .64rem;color:inherit}
+.search-submit{min-width:3.65rem}
+.bank-filter{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.48rem}
+.kind-filter{display:flex;gap:.17rem}
+.kind-filter button{min-height:2.75rem;padding:.3rem .62rem;background:none;border:1px solid transparent;border-radius:.62rem;color:#3e5b4e;font-size:.9rem;white-space:nowrap}
+.kind-filter button[aria-pressed=true]{background:#e1eee6;color:#164b34;border-color:#bad4c5;font-weight:700}
+.answer-option{display:inline-flex;align-items:center;min-height:2.75rem;gap:.28rem;font-size:.84rem;white-space:nowrap;color:#395a4a}
+.answer-option input{margin:0;accent-color:#1b6949;width:1rem;height:1rem}
+.bank-results{font-size:.88rem;color:#4a6458;margin:.55rem 0}
+.question{border:1px solid #d9e5dc;background:#fff;padding:.9rem .95rem;margin:.6rem 0;border-radius:.88rem;scroll-margin-top:8.4rem}
+.question.target{border-color:#54a77e;background:#fbfefa}
+.question h2{font-size:1rem;line-height:1.55;margin:0;color:#203c2f;display:flex;gap:.42rem;white-space:pre-wrap}
+.question h2 span{min-width:0;overflow-wrap:anywhere}
+.question h2 .question-number{flex:none;font-variant-numeric:tabular-nums;color:#22664a}
+.question-kind{color:#4c6a5a;font-size:.81rem;margin:.27rem 0}
+.question ul{list-style:none;padding:0;margin:.36rem 0 .55rem}
+.question li{display:flex;gap:.44rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.06rem 0}
+.question details{border-top:1px solid #e2ebe5;padding-top:.37rem;color:#22543c}
+.question summary{cursor:pointer;min-height:2.4rem;padding:.25rem 0;font-weight:650}
+.question details p{margin:.12rem 0 .3rem}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin:1rem 0;color:#476458}
+.pager button{min-height:2.75rem;background:#fff;color:#22563d;border:1px solid #b9cec0;border-radius:.6rem;padding:.35rem .65rem}
+.tabbar{position:fixed;z-index:5;inset:auto 0 0;margin:0;border:0;border-top:1px solid #ccdcd1;background:#fdfefd;display:flex;justify-content:center;padding:.25rem .4rem calc(.24rem + env(safe-area-inset-bottom))}
+.tabbar a{flex:1;max-width:11rem;min-height:3rem;display:grid;place-content:center;justify-items:center;gap:.04rem;color:#4b6459;text-decoration:none;font-size:.8rem;line-height:1.2;border-radius:.6rem}
+.tabbar a>span{font-size:1.28rem;font-weight:400}
+.tabbar a[aria-current=page]{color:#174934;background:#e7f2e9;font-weight:750}
+@media(max-width:350px){.app-actions{gap:.35rem}.appbar{padding-inline:.6rem}.bank-filter{gap:.2rem}.kind-filter button{padding-inline:.43rem}}
+@media print{.appbar,.tabbar,.bank-tools,.pager,.install-dialog{display:none!important}body.app-layout{padding:0}}

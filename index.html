@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d31">
+<title>美发师五级题库</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./app.css"></head>
+<body class="app-layout bank-page">
+<a class="skip-link" href="#main">跳到内容</a>
+<header class="appbar"><a class="app-brand" href="./"><span class="app-mark" aria-hidden="true">剪</span>美发师五级</a>
+<div class="app-actions"><span data-offline-status aria-live="polite">复习资料</span>
+<button class="install-button" type="button" data-install hidden>安装</button></div></header>
+<dialog class="install-dialog" id="install-help" aria-labelledby="install-title">
+<h2 id="install-title">添加到手机桌面</h2>
+<p>安卓 Chrome 可在浏览器菜单里选择「安装应用」或「添加到主屏幕」。</p>
+<p>iPhone Safari 可点分享，再选「添加到主屏幕」。</p>
+<form method="dialog"><button type="submit">知道了</button></form></dialog>
+<main class="app-main" id="main">
+  <header class="bank-intro">
+    <h1>美发师五级题库</h1>
+    <p>1,000 道原题 · 800 道单选 · 200 道判断</p>
+  </header>
+  <section class="bank-tools" aria-label="搜索并筛选试题">
+    <form id="bank-search-form" class="bank-search" role="search">
+      <label for="bank-search" class="visually-hidden">搜索题干、选项或题号</label>
+      <input id="bank-search" type="search" placeholder="搜索题干、选项，或输入题号" autocomplete="off" enterkeyhint="search">
+      <button class="search-submit" type="submit">搜索</button>
+    </form>
+    <div class="bank-filter">
+      <div class="kind-filter" aria-label="题型">
+        <button type="button" data-kind="" aria-pressed="true">全部</button>
+        <button type="button" data-kind="单选" aria-pressed="false">单选</button>
+        <button type="button" data-kind="判断" aria-pressed="false">判断</button>
+      </div>
+      <label class="answer-option"><input type="checkbox" id="show-answers">显示答案</label>
+    </div>
+  </section>
+  <p id="bank-results" role="status" class="bank-results">正在打开题库…</p>
+  <section id="questions" aria-label="试题列表"></section>
+  <nav class="pager" aria-label="题库分页" hidden>
+    <button type="button" data-page="previous">上一页</button><span id="page-number"></span><button type="button" data-page="next">下一页</button>
+  </nav>
+  <noscript><p>请启用浏览器的 JavaScript 查看原题。</p></noscript>
+</main>
+<nav class="tabbar" aria-label="复习导航"><a href="./" aria-current="page"><span aria-hidden="true">▤</span>题库</a><a href="./notes.html"><span aria-hidden="true">≡</span>提纲</a><a href="./coverage.html"><span aria-hidden="true">▦</span>全量考点</a></nav>
+<script src="./app.js" defer></script><script src="./bank.js" defer></script>
+</body></html>
