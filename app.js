@@ -38,7 +38,17 @@
 
   if (!('serviceWorker' in navigator) || !offlineStatus) return;
   navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'})
-    .then(() => navigator.serviceWorker.ready)
+    .then(registration => {
+      if (!registration.active) {
+        offlineStatus.textContent = '缓存离线资料中';
+        registration.installing?.addEventListener('statechange', event => {
+          if (event.target.state === 'redundant' && !registration.active) {
+            offlineStatus.textContent = '联网阅读';
+          }
+        });
+      }
+      return navigator.serviceWorker.ready;
+    })
     .then(() => { offlineStatus.textContent = '可离线阅读'; })
     .catch(() => { offlineStatus.textContent = '联网阅读'; });
 })();

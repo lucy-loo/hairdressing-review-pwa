@@ -1,5 +1,5 @@
 const cachePrefix = 'hairdressing-review:' + new URL(self.registration.scope).pathname + ':';
-const cacheName = cachePrefix + 'v2';
+const cacheName = cachePrefix + 'v3';
 const paths = [
   './', './index.html', './notes.html', './coverage.html', './questions.json',
   './app.css', './coverage.css', './app.js', './bank.js', './coverage.js',
