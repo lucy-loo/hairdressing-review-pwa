@@ -1,186 +1,269 @@
-<!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#153d31">
-<title>美发师五级题库待核对清单</title>
-
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./app.css">
-<style>
-.audit-main{max-width:52rem;margin:0 auto;padding:1.08rem 1rem 1rem}
-.audit-intro{padding:1rem 1.1rem;background:#e6f0e8;border:1px solid #cfdfd2;border-radius:.9rem}
-.audit-intro h1{color:#183f30;margin:0;font-size:clamp(1.55rem,5.2vw,2.3rem);line-height:1.25}
-.audit-intro p{margin:.45rem 0 .1rem}
-.audit-nav{display:flex;flex-wrap:wrap;gap:.47rem .86rem;margin:.85rem 0 1.05rem;padding:.15rem 0}
-.audit-nav a{color:#236044;font-size:.9rem;text-underline-offset:.15em}
-.case-section{margin:1rem 0 1.4rem;scroll-margin-top:.9rem}
-.case-section h2{font-size:1.35rem;line-height:1.3;color:#204735;margin:0}
-.case-section h2 span{font-weight:500;color:#537262;font-size:.85rem;white-space:nowrap;margin-left:.15rem}
-.case-note{color:#466156;font-size:.9rem;margin:.3rem 0 .75rem}
-.case{padding:.85rem .95rem;margin:.5rem 0;background:#fff;border:1px solid #d7e4da;border-radius:.72rem;scroll-margin-top:1rem}
-.case h3{font-size:1.07rem;line-height:1.4;color:#204936;margin:.05rem 0 .45rem}
-.case p{margin:.2rem 0 .58rem}
-.ask{background:#eff5f0;border-left:3px solid #85b6a0;padding:.4rem .55rem;margin:.55rem 0 .45rem;border-radius:.2rem}
-.ask strong{font-size:.87rem;color:#265f44}
-.ask p{margin:.12rem 0 .1rem}
-.evidence summary{cursor:pointer;font-size:.92rem;color:#2d5944}
-.evidence ul{padding:0;list-style:none;margin:.5rem 0 .05rem}
-.evidence li{border-top:1px solid #e4ece6;padding:.53rem 0 .2rem}
-.evidence li p{margin:.22rem 0 .34rem;color:#345346}
-.evidence-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .55rem;font-size:.87rem;color:#344d41}
-@media print{.audit-nav,.appbar,.tabbar{display:none!important}.case{break-inside:avoid}.audit-main{padding:0;margin:0;max-width:none}.ask,.audit-intro{background:#fff}}
-</style>
-</head><body class="app-layout">
-<header class="appbar">
-<a class="app-brand" href="./notes.html"><span class="app-mark" aria-hidden="true">剪</span>复习提纲</a>
-<div class="app-actions"><span data-offline-status aria-live="polite">复习资料</span></div></header>
-<main class="audit-main" id="main"><header class="audit-intro">
-<h1>美发师五级题库待核对清单</h1>
-<p>对照全部 1,000 道题，先从仰洗距离、染前洗发、剃刀消毒和选卷杠问起。点题号可查看完整选项。</p>
-<p class="case-note">原题答案按考试宝题库照录 · 2026-12-19</p></header>
-<nav class="audit-nav" aria-label="清单目录"><a href="#ask-first">优先请老师确认</a><a href="#limits">请确认数字和旧说法的口径</a><a href="#wording">先按题干关键词区分</a><a href="#variants">同题干的答案异写</a></nav>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>待核对清单 · 美发师五级</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./study.css">
+</head>
+<body class="app-layout review-page">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="appbar">
+    <div class="wrap appbar-inner">
+      <a class="app-brand" href="./"><img src="./icons/mark.svg" width="36" height="36" alt="">美发师五级</a>
+      <nav class="tabbar" aria-label="复习导航">
+        <a href="./"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bank"/></svg><span class="desktop-name">题库练习</span><span class="mobile-name">题库</span></a>
+        <a href="./notes.html"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#book"/></svg><span class="desktop-name">复习提纲</span><span class="mobile-name">提纲</span></a>
+        <a href="./coverage.html"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#layers"/></svg><span class="desktop-name">全量考点</span><span class="mobile-name">考点</span></a>
+        <a href="./review.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#ask"/></svg><span class="desktop-name">待核对</span><span class="mobile-name">待核对</span></a>
+      </nav>
+      <div class="app-actions">
+        <span class="offline-indicator"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#offline"/></svg><span data-offline-status aria-live="polite">复习资料</span></span>
+        <button class="install-button" type="button" data-install hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#download"/></svg>安装<span>应用</span></button>
+      </div>
+    </div>
+  </header>
+  <dialog class="install-dialog" id="install-help" aria-labelledby="install-title">
+    <img src="./icons/mark.svg" width="46" height="46" alt="">
+    <h2 id="install-title">添加到手机桌面</h2>
+    <p>安卓用户在 Chrome 菜单里选择「安装应用」或「添加到主屏幕」。</p>
+    <p>iPhone 用户在 Safari 里点分享，再选「添加到主屏幕」。</p>
+    <form method="dialog"><button class="primary" type="submit">知道了</button></form>
+  </dialog>
+  <main class="wrap app-main" id="main">
+    <header class="masthead">
+      <div class="mast-copy">
+        <h1>待核对清单</h1>
+        <p><span><b>28</b> 组对照</span><i></i><span><b>9</b> 组优先问</span></p>
+      </div>
+      <span class="study-art" aria-hidden="true"></span>
+    </header>
+<div class="split study-body">
+<aside class="jump-rail">
+      <div class="jump-area">
+        <h2><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#list"/></svg>清单目录</h2>
+        <nav class="section-nav" aria-label="清单目录">
+          <a href="#ask-first"><span>优先确认</span><span>优先确认</span><small>9 组</small></a>
+          <a href="#limits"><span>数字分类</span><span>数字、分类与旧说法</span><small>5 组</small></a>
+          <a href="#wording"><span>关键词</span><span>关键词辨析</span><small>7 组</small></a>
+          <a href="#variants"><span>用字</span><span>用字和选项</span><small>7 组</small></a>
+        </nav>
+        <p class="rail-note">原题与答案按考试宝题库照录。<br>核对记录仅保存在此浏览器。</p>
+      </div>
+    </aside>
+    <div class="reading">
 <section class="case-section" id="ask-first"><h2>优先请老师确认 <span>9 组</span></h2>
-<p class="case-note">这些题的前提、对象或范围容易混在一起，先问清题库到底按哪句话判分。</p><article class="case" id="check-163">
-<h3>仰洗时应保持多远</h3>
+<p class="case-note">这些题的前提、对象或范围容易混在一起，先问清题库到底按哪句话判分。</p><article class="case panel" id="check-163">
+<header><span class="index-tag">01</span><h3>仰洗时应保持多远</h3></header>
 <p>两题前半句相同。第 163 题把「应保持稍远的距离」判错。第 465 题同时给出「保持稍远距离」和「保持一定距离」，选后者。</p>
-<div class="ask"><strong>请老师确认</strong><p>「稍远」具体错在哪里？考试是按「保持一定距离」原句判分，还是对距离有操作要求？</p></div>
-<details class="evidence"><summary>原题与答案 · 163、465</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>「稍远」具体错在哪里？考试是按「保持一定距离」原句判分，还是对距离有操作要求？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>163、465</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q163">第 163 题</a><span>判断 · 题库答案 B 错误</span></div><p>仰洗时，美发师呼吸的气流切勿触及顾客的面部，应保持稍远的距离。</p></li><li><div class="evidence-line"><a href="./#q465">第 465 题</a><span>单选 · 题库答案 B 保持一定距离</span></div><p>仰洗时，美发师呼吸的气流切勿触及顾客的面部，应与顾客( )。</p></li></ul>
-</details></article><article class="case" id="check-178">
-<h3>染发前要不要洗头，洗时怎么对待头皮</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-178">
+<header><span class="index-tag">02</span><h3>染发前要不要洗头，洗时怎么对待头皮</h3></header>
 <p>第 178 题认可一般染前不洗，但油脂过多时要洗。第 576 题又把「染前洗发不要抓搔头皮」判错。两题分别问何时洗与洗时怎么做。</p>
-<div class="ask"><strong>请老师确认</strong><p>如果因油脂过多确实需要先洗，教材对头皮有何要求？第 576 题的判错理由是什么？</p></div>
-<details class="evidence"><summary>原题与答案 · 178、576</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>如果因油脂过多确实需要先洗，教材对头皮有何要求？第 576 题的判错理由是什么？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>178、576</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q178">第 178 题</a><span>判断 · 题库答案 A 正确</span></div><p>一般在染发前不洗发，但如果头发油脂过多，就要洗发。</p></li><li><div class="evidence-line"><a href="./#q576">第 576 题</a><span>判断 · 题库答案 B 错误</span></div><p>染发的注意事项有：染前洗发不要抓搔头皮。</p></li></ul>
-</details></article><article class="case" id="check-168">
-<h3>白发多先刷吗，染后清洗怎样操作</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-168">
+<header><span class="index-tag">03</span><h3>白发多先刷吗，染后清洗怎样操作</h3></header>
 <p>第 168 题把均匀涂染、白发多处先刷、清洗时用指肚不抓头皮绑在一起，整题判错。第 381 题单独认可涂抹均匀、厚薄一致。第 536 题强调均匀、不漏刷。</p>
-<div class="ask"><strong>请老师确认</strong><p>第 168 题剩下两句各自是否成立？白发先刷有没有特定发区或产品条件，染后清洗教材怎么写？</p></div>
-<details class="evidence"><summary>原题与答案 · 168、381、536</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>第 168 题剩下两句各自是否成立？白发先刷有没有特定发区或产品条件，染后清洗教材怎么写？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>168、381、536</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q168">第 168 题</a><span>判断 · 题库答案 B 错误</span></div><p>染发的操作要求是：（1）刷染要均匀，厚薄一致；（2）白发多的部位应先刷；（3）清洗时要用指肚，不要抓头皮。</p></li><li><div class="evidence-line"><a href="./#q381">第 381 题</a><span>判断 · 题库答案 A 正确</span></div><p>染发时，涂抹要均匀，不要有厚有薄，否则色彩有深有浅。</p></li><li><div class="evidence-line"><a href="./#q536">第 536 题</a><span>单选 · 题库答案 C 刷染要均匀,不漏刷</span></div><p>染发的操作要求是：（1）( )；（2）不要染到头皮外的皮肤上；（3）保证质量与安全。</p></li></ul>
-</details></article><article class="case" id="check-145">
-<h3>剃刀消毒写浸泡还是擦拭</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-145">
+<header><span class="index-tag">04</span><h3>剃刀消毒写浸泡还是擦拭</h3></header>
 <p>同答 75%。第 145 题题干写「浸泡消毒」，第 502 题写「应用一次消毒一次，可用……擦拭」。两题都没写明剃刀种类。</p>
-<div class="ask"><strong>请老师确认</strong><p>两题各适用于什么刀具或部件？考试怎样区分浸泡与擦拭，实操以哪条卫生规范为准？</p></div>
-<details class="evidence"><summary>原题与答案 · 145、502</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>两题各适用于什么刀具或部件？考试怎样区分浸泡与擦拭，实操以哪条卫生规范为准？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>145、502</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q145">第 145 题</a><span>单选 · 题库答案 B 75%</span></div><p>剃刀需要用( )比例的酒精溶液浸泡消毒。</p></li><li><div class="evidence-line"><a href="./#q502">第 502 题</a><span>单选 · 题库答案 D 75%</span></div><p>剃刀消毒应用一次消毒一次，可用( )酒精擦拭。</p></li></ul>
-</details></article><article class="case" id="check-195">
-<h3>选卷杠能不能把顾客要求算进去</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-195">
+<header><span class="index-tag">05</span><h3>选卷杠能不能把顾客要求算进去</h3></header>
 <p>第 195 题把「头发的条件、顾客的要求」判错。第 204 题考发质和发型设计要求，第 440 题考发长和目标卷曲度。</p>
-<div class="ask"><strong>请老师确认</strong><p>「顾客要求」和「发型设计要求」在这套教材里分别指什么？第 195 题到底漏了哪个条件，还是表述本身有问题？</p></div>
-<details class="evidence"><summary>原题与答案 · 195、204、440</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>「顾客要求」和「发型设计要求」在这套教材里分别指什么？第 195 题到底漏了哪个条件，还是表述本身有问题？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>195、204、440</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q195">第 195 题</a><span>判断 · 题库答案 B 错误</span></div><p>选择烫发卷杠要根据头发的条件、顾客的要求来选择。</p></li><li><div class="evidence-line"><a href="./#q204">第 204 题</a><span>单选 · 题库答案 C 发形设计</span></div><p>选择卷杠时，要根据头发发质、( )要求来选择。</p></li><li><div class="evidence-line"><a href="./#q440">第 440 题</a><span>单选 · 题库答案 B 头发的长短</span></div><p>烫发卷杠有粗、中粗、细等几种规格，选择卷杠时，要根据( )、卷曲度来选用。</p></li></ul>
-</details></article><article class="case" id="check-179">
-<h3>剃须前的热毛巾盖在哪里</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-179">
+<header><span class="index-tag">06</span><h3>剃须前的热毛巾盖在哪里</h3></header>
 <p>第 179 题认可折成条形、盖在胡须上并露出鼻孔。第 578 题把覆盖面部、时间不宜过长、不要弄湿衣领三项并在一起判错。第 81 题只给流程，未解释覆盖范围。</p>
-<div class="ask"><strong>请老师确认</strong><p>第 578 题具体哪一处错？「焐热毛巾」的覆盖范围、时间在教材里怎么写？</p></div>
-<details class="evidence"><summary>原题与答案 · 179、578、81</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>第 578 题具体哪一处错？「焐热毛巾」的覆盖范围、时间在教材里怎么写？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>179、578、81</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q179">第 179 题</a><span>判断 · 题库答案 A 正确</span></div><p>网热毛巾的方法是，将热毛巾折成条形，不宜过烫，盖在胡须上，露出鼻孔。</p></li><li><div class="evidence-line"><a href="./#q578">第 578 题</a><span>判断 · 题库答案 B 错误</span></div><p>罩热毛巾的方法是将热毛巾折成条形，不宜过烫，覆盖在面部时间不宜太长，不要弄湿衣领。</p></li><li><div class="evidence-line"><a href="./#q81">第 81 题</a><span>单选 · 题库答案 B (4)再涂皂沫;(5)剃须;(6)用毛巾擦面</span></div><p>剃须的程序：（1）涂皂沫；（2）焐热毛巾；（3）趟刀；( )。</p></li></ul>
-</details></article><article class="case" id="check-346">
-<h3>修面只修脸，还是还包括颈部</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-346">
+<header><span class="index-tag">07</span><h3>修面只修脸，还是还包括颈部</h3></header>
 <p>第 346 题题名是「剃须修面」，答案说剃净胡须和脸上汗毛。第 376 题只提脸上汗毛和胡须，被判错。第 133 题在脸部之外明确填颈部露出表皮的毛发。</p>
-<div class="ask"><strong>请老师确认</strong><p>第 376 题是因为漏了颈部，还是把「修面」和「剃须」混在一起？两项在考试中的范围怎么说？</p></div>
-<details class="evidence"><summary>原题与答案 · 346、376、133</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>第 376 题是因为漏了颈部，还是把「修面」和「剃须」混在一起？两项在考试中的范围怎么说？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>346、376、133</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q346">第 346 题</a><span>单选 · 题库答案 D 使用剃刀将胡须和脸上的汗毛剃净</span></div><p>美发服务项目中，剃须修面是( )。</p></li><li><div class="evidence-line"><a href="./#q376">第 376 题</a><span>判断 · 题库答案 B 错误</span></div><p>修面的目的是，修剃掉脸上生长来的汗毛和胡须，从而保持清洁的仪容。</p></li><li><div class="evidence-line"><a href="./#q133">第 133 题</a><span>单选 · 题库答案 B 颈部生长出表皮的毛发</span></div><p>修面的目的是：去除脸部和( )，从而保持清洁的仪容。</p></li></ul>
-</details></article><article class="case" id="check-1">
-<h3>干性发和沙性发都干、蓬，怎么区分</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-1">
+<header><span class="index-tag">08</span><h3>干性发和沙性发都干、蓬，怎么区分</h3></header>
 <p>第 1、538 题讲干性发的干燥、蓬松、缺油。第 533 题在这些线索之外加了含水量少和干枯，选项同时有「干性发」与「沙性发」，题库选沙性发。</p>
-<div class="ask"><strong>请老师确认</strong><p>考试遇到干、蓬、缺油同时出现时，哪一条特征最能区分干性发和沙性发？这两个名称在教材中是否按同一分类体系使用？</p></div>
-<details class="evidence"><summary>原题与答案 · 1、538、533</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>考试遇到干、蓬、缺油同时出现时，哪一条特征最能区分干性发和沙性发？这两个名称在教材中是否按同一分类体系使用？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>1、538、533</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q1">第 1 题</a><span>单选 · 题库答案 A 干燥</span></div><p>干性头发( )，蓬松，缺乏油脂。</p></li><li><div class="evidence-line"><a href="./#q538">第 538 题</a><span>单选 · 题库答案 B 蓬松</span></div><p>干性头发干燥，( )，缺乏油脂。</p></li><li><div class="evidence-line"><a href="./#q533">第 533 题</a><span>单选 · 题库答案 C 沙性发</span></div><p>缺乏油脂、含水量少、干枯、蓬松等属( )。</p></li></ul>
-</details></article><article class="case" id="check-372">
-<h3>接待要讲告别语吗</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-372">
+<header><span class="index-tag">09</span><h3>接待要讲告别语吗</h3></header>
 <p>第 372 题将「接待工作中要讲告别语」判错。第 128 题同样以礼貌用语规范开头，题干说接待要讲普通话。第 138 题又明确说顾客离去要主动送别。</p>
-<div class="ask"><strong>请老师确认</strong><p>第 372 题是因为接待和送客分阶段，还是因为这道题只认「讲普通话」的教材原句？</p></div>
-<details class="evidence"><summary>原题与答案 · 372、128、138</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>第 372 题是因为接待和送客分阶段，还是因为这道题只认「讲普通话」的教材原句？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>372、128、138</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q372">第 372 题</a><span>判断 · 题库答案 B 错误</span></div><p>美发厅对美发师礼貌用语有规范要求，接待工作中要讲告别语。</p></li><li><div class="evidence-line"><a href="./#q128">第 128 题</a><span>单选 · 题库答案 B 礼貌用语</span></div><p>美发厅对美发师( )有规范要求，接待工作中要讲普通话。</p></li><li><div class="evidence-line"><a href="./#q138">第 138 题</a><span>单选 · 题库答案 B 征求顾客意见</span></div><p>美发师为顾客美发操作完成后，要( )，顾客离去要主动送别。</p></li></ul>
-</details></article></section><section class="case-section" id="limits"><h2>请确认数字和旧说法的口径 <span>4 组</span></h2>
-<p class="case-note">这几条单靠题面难判断适用范围。请老师给出教材出处和应试记法。</p><article class="case" id="check-12">
-<h3>洗发为什么选雨水</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+</section><section class="case-section" id="limits"><h2>数字、分类与旧说法 <span>5 组</span></h2>
+<p class="case-note">这几条单靠题面难判断适用范围。请老师给出教材出处和应试记法。</p><article class="case panel" id="check-12">
+<header><span class="index-tag">10</span><h3>洗发为什么选雨水</h3></header>
 <p>第 12 题选「宜用雨水」。第 491 题从另一端提问，答「蒸馏水」。第 516 题另考硬水、软水的分类。</p>
-<div class="ask"><strong>请老师确认</strong><p>「接近蒸馏水」是不是只在考水的硬度？教材原文和实际洗护选水要求分别怎么说？</p></div>
-<details class="evidence"><summary>原题与答案 · 12、491、516</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>「接近蒸馏水」是不是只在考水的硬度？教材原文和实际洗护选水要求分别怎么说？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>12、491、516</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q12">第 12 题</a><span>单选 · 题库答案 C 宜用雨水</span></div><p>洗发( )，这种水十分接近蒸馏水。</p></li><li><div class="evidence-line"><a href="./#q491">第 491 题</a><span>单选 · 题库答案 C 蒸馏水</span></div><p>洗发宜用雨水，这种水十分接近( )。</p></li><li><div class="evidence-line"><a href="./#q516">第 516 题</a><span>单选 · 题库答案 A 硬水和软水</span></div><p>水分为( )两种。</p></li></ul>
-</details></article><article class="case" id="check-26">
-<h3>化学冷烫和 30–60 ℃ 的关系</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-26">
+<header><span class="index-tag">11</span><h3>化学冷烫和 30–60 ℃ 的关系</h3></header>
 <p>第 26 题说化学烫发又叫冷烫。第 198、215 题把 30–60 ℃ 对应化学烫发。第 70 题用热能描述烫发原理，第 141 题又说时间要看室温等因素。</p>
-<div class="ask"><strong>请老师确认</strong><p>30–60 ℃ 指室温、发卷实际温度，还是某一类产品的处理条件？「冷烫」按什么区分，考试要背哪句？</p></div>
-<details class="evidence"><summary>原题与答案 · 26、198、215、70、141</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>30–60 ℃ 指室温、发卷实际温度，还是某一类产品的处理条件？「冷烫」按什么区分，考试要背哪句？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>26、198、215、70、141</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q26">第 26 题</a><span>单选 · 题库答案 A 冷烫</span></div><p>美发服务项目中，化学烫发又称( )。</p></li><li><div class="evidence-line"><a href="./#q198">第 198 题</a><span>判断 · 题库答案 A 正确</span></div><p>化学烫发的温度在30-60℃之间。</p></li><li><div class="evidence-line"><a href="./#q215">第 215 题</a><span>单选 · 题库答案 D 化学</span></div><p>( )烫发的温度在30-60℃之间。</p></li><li><div class="evidence-line"><a href="./#q70">第 70 题</a><span>单选 · 题库答案 C 热能作用</span></div><p>烫发人是们利用物理和化学的原理，通过( )，使头发产生形和质的变化。</p></li><li><div class="evidence-line"><a href="./#q141">第 141 题</a><span>单选 · 题库答案 A 发质条件</span></div><p>烫发时间的控制要结合( )、烫发液的性能和室温的高低来考虑。</p></li></ul>
-</details></article><article class="case" id="check-416">
-<h3>双硫键的 75%–80% 是在算什么</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-416">
+<header><span class="index-tag">12</span><h3>双硫键的 75%–80% 是在算什么</h3></header>
 <p>第 416 题原文是「占整个头发中的各种键的……左右」，答案选 75%–80%。第 27、72 题只考双硫键与烫发分解及成败的关系。</p>
-<div class="ask"><strong>请老师确认</strong><p>75%–80% 的分母到底是什么？能否核对教材页码和完整句子，看看这个比例是否抄漏了限定词？</p></div>
-<details class="evidence"><summary>原题与答案 · 416、27、72</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>75%–80% 的分母到底是什么？能否核对教材页码和完整句子，看看这个比例是否抄漏了限定词？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>416、27、72</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q416">第 416 题</a><span>单选 · 题库答案 A 75%--80%</span></div><p>双硫键是烫发成败的关键，占整个头发中的各种键的( )左右。</p></li><li><div class="evidence-line"><a href="./#q27">第 27 题</a><span>单选 · 题库答案 B 双硫键</span></div><p>烫发剂能打开( )，使其裂变为两个硫基，所以烫发剂有分解作用。</p></li><li><div class="evidence-line"><a href="./#q72">第 72 题</a><span>单选 · 题库答案 D 关键</span></div><p>双硫键是烫发成败的( )。</p></li></ul>
-</details></article><article class="case" id="check-59">
-<h3>焗油的修护和改变发质怎么界定</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-59">
+<header><span class="index-tag">13</span><h3>焗油的修护和改变发质怎么界定</h3></header>
 <p>第 59 题把焗油护发说成修复受损头发。第 175、380 题的整句含「改变发质」「吸收营养」等表述，答案都是错误。第 510 题则在考焗油膏成分。</p>
-<div class="ask"><strong>请老师确认</strong><p>教材中「修复」具体指什么？第 175 和第 380 题是哪一段说法导致判错？</p></div>
-<details class="evidence"><summary>原题与答案 · 59、175、380、510</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>教材中「修复」具体指什么？第 175 和第 380 题是哪一段说法导致判错？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>59、175、380、510</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q59">第 59 题</a><span>单选 · 题库答案 A 修复受损的头发</span></div><p>美发服务项目中，焗油护发是( )，给头发增加营养。</p></li><li><div class="evidence-line"><a href="./#q175">第 175 题</a><span>判断 · 题库答案 B 错误</span></div><p>焕油膏含有蛋白质、油脂、营养物，焗蒸后能使头发改变发质，吸收营养物达到毛发健康的目的。</p></li><li><div class="evidence-line"><a href="./#q380">第 380 题</a><span>判断 · 题库答案 B 错误</span></div><p>焗油膏含有蛋白质、油脂、营养物，焗蒸后能使头发改变发质，吸收营养物达到毛发健康的目的。</p></li><li><div class="evidence-line"><a href="./#q510">第 510 题</a><span>单选 · 题库答案 D 各种彩色原料</span></div><p>( )不属于营养焗油膏内含的成分。</p></li></ul>
-</details></article></section><section class="case-section" id="wording"><h2>先按题干关键词区分 <span>7 组</span></h2>
-<p class="case-note">以下题组有可见的换词或换对象，老师确认时可快速带过。</p><article class="case" id="check-188">
-<h3>挑发根问弹性，还是问光泽</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-44">
+<header><span class="index-tag">14</span><h3>定型发胶分两种，发胶又分三种？</h3></header>
+<p>第 44 题写「定型发胶」，分一般型、特硬型。第 623 题只写「发胶」，列强力型、特强型、越强型。题干没有交代两套分类依据。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>这两题分别按产品用途还是按定型强度分类？「越强型」是不是原教材的写法？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>44、623</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q44">第 44 题</a><span>单选 · 题库答案 B 特硬型</span></div><p>定型发胶，分为一般型和( )。</p></li><li><div class="evidence-line"><a href="./#q623">第 623 题</a><span>单选 · 题库答案 C 特强型</span></div><p>发胶有强力型，（ ）和越强型3种。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+</section><section class="case-section" id="wording"><h2>先按题干关键词区分 <span>7 组</span></h2>
+<p class="case-note">以下题组有可见的换词或换对象，老师确认时可快速带过。</p><article class="case panel" id="check-188">
+<header><span class="index-tag">15</span><h3>挑发根问弹性，还是问光泽</h3></header>
 <p>同样写蓬松、发根站立、发杆弯曲。第 188 题收尾为「光泽」判错，第 597 题收尾为「弹性」判对。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先记「挑」的题库关键词是发根站立、发杆弯曲、有弹性。</p></div>
-<details class="evidence"><summary>原题与答案 · 188、597</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先记「挑」的题库关键词是发根站立、发杆弯曲、有弹性。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>188、597</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q188">第 188 题</a><span>判断 · 题库答案 B 错误</span></div><p>“挑”法使头发蓬松，发根站立，发杆弯曲，富有光泽。</p></li><li><div class="evidence-line"><a href="./#q597">第 597 题</a><span>判断 · 题库答案 A 正确</span></div><p>“挑”法，可使头发蓬松，发根站立，发杆弯曲，富有弹性。</p></li></ul>
-</details></article><article class="case" id="check-396">
-<h3>梳波浪调角度，还是调方向</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-396">
+<header><span class="index-tag">16</span><h3>梳波浪调角度，还是调方向</h3></header>
 <p>第 396 题写旋转「方向」判错。第 562 题写旋转「角度」判对。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先记按弧度大小调刷子的旋转角度。</p></div>
-<details class="evidence"><summary>原题与答案 · 396、562</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先记按弧度大小调刷子的旋转角度。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>396、562</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q396">第 396 题</a><span>判断 · 题库答案 B 错误</span></div><p>梳理波浪时，按弧度大小来调整刷子旋转的方向。</p></li><li><div class="evidence-line"><a href="./#q562">第 562 题</a><span>判断 · 题库答案 A 正确</span></div><p>梳理波浪时，按弧度大小来调整刷子旋转的角度。</p></li></ul>
-</details></article><article class="case" id="check-172">
-<h3>卷杠作用力是压力，还是温度</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-172">
+<header><span class="index-tag">17</span><h3>卷杠作用力是压力，还是温度</h3></header>
 <p>第 172 题把卷杠作用力写成「温度」判错。第 571 题写「压力」判对。第 307 题把压力、温度列为两个条件。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先记卷杠给压力，温度是另一项变形条件。</p></div>
-<details class="evidence"><summary>原题与答案 · 172、571、307</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先记卷杠给压力，温度是另一项变形条件。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>172、571、307</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q172">第 172 题</a><span>判断 · 题库答案 B 错误</span></div><p>温度即物理作用，是卷杠在烫发过程中所应有的作用力。</p></li><li><div class="evidence-line"><a href="./#q571">第 571 题</a><span>判断 · 题库答案 A 正确</span></div><p>压力即物理作用，是卷杠在烫发过程中所应有的作用力。</p></li><li><div class="evidence-line"><a href="./#q307">第 307 题</a><span>单选 · 题库答案 A 压力、温度、时间、烫发液</span></div><p>使头发变形，应具备( )四个条件。</p></li></ul>
-</details></article><article class="case" id="check-27">
-<h3>氨水加快反应，谁负责打开键</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-27">
+<header><span class="index-tag">18</span><h3>氨水加快反应，谁负责打开键</h3></header>
 <p>第 46 题给氨水配「加快反应」。第 362 题由含氨水推导分解作用，判错。第 27 题把分解的题面线索写成打开双硫键。第 107 题对应中和剂定型。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先把加快反应、开键分解和中和定型分开记。</p></div>
-<details class="evidence"><summary>原题与答案 · 27、46、362、107</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先把加快反应、开键分解和中和定型分开记。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>27、46、362、107</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q27">第 27 题</a><span>单选 · 题库答案 B 双硫键</span></div><p>烫发剂能打开( )，使其裂变为两个硫基，所以烫发剂有分解作用。</p></li><li><div class="evidence-line"><a href="./#q46">第 46 题</a><span>单选 · 题库答案 B 加快</span></div><p>氨水是烫发液中的催化剂，能( )化学反应速度。</p></li><li><div class="evidence-line"><a href="./#q362">第 362 题</a><span>判断 · 题库答案 B 错误</span></div><p>烫发剂中有氨水，所以烫发剂有分解作用。</p></li><li><div class="evidence-line"><a href="./#q107">第 107 题</a><span>单选 · 题库答案 B 中和剂</span></div><p>( )有定型作用。</p></li></ul>
-</details></article><article class="case" id="check-58">
-<h3>同样的功效换成了另一台机器</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-58">
+<header><span class="index-tag">19</span><h3>同样的功效换成了另一台机器</h3></header>
 <p>第 58 题的渗透与吸收功能对应蒸汽焗油机。第 584 题把近似描述放到远红外线促进器，判错。第 339 题给促进器的线索是帮助染发更易上色。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先看题目提的是哪台机器。</p></div>
-<details class="evidence"><summary>原题与答案 · 58、584、339</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先看题目提的是哪台机器。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>58、584、339</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q58">第 58 题</a><span>单选 · 题库答案 B 充分吸收营养</span></div><p>蒸汽焗油机便于护发用品的渗透，使头发( )，同时也可促进烫发剂、染发剂的吸收。</p></li><li><div class="evidence-line"><a href="./#q584">第 584 题</a><span>判断 · 题库答案 B 错误</span></div><p>远红外线促进器，有便于护发用品的渗透，使头发充分吸收营养，同时也可促进烫发剂、染发剂的吸收作用。</p></li><li><div class="evidence-line"><a href="./#q339">第 339 题</a><span>单选 · 题库答案 D 更加容易</span></div><p>使用远红外线促进器可提高质量，缩短时间，使染发( )上色。</p></li></ul>
-</details></article><article class="case" id="check-193">
-<h3>电棒烫的线索是电夹板还是电钳</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-193">
+<header><span class="index-tag">20</span><h3>电棒烫的线索是电夹板还是电钳</h3></header>
 <p>第 193 题只写电夹板，判错。第 210、428 题分别补出专用烫发液和电钳。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先记本题库的组合「专用烫发液＋电钳」。</p></div>
-<details class="evidence"><summary>原题与答案 · 193、210、428</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先记本题库的组合「专用烫发液＋电钳」。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>193、210、428</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q193">第 193 题</a><span>判断 · 题库答案 B 错误</span></div><p>美发服务项目中，电棒烫就是使用电夹板使头发卷曲，增加发型变化。</p></li><li><div class="evidence-line"><a href="./#q210">第 210 题</a><span>单选 · 题库答案 A 专用烫发液</span></div><p>美发服务项目中，电棒烫就是使用( )、电钳，使头发卷曲，增加发型变化。</p></li><li><div class="evidence-line"><a href="./#q428">第 428 题</a><span>单选 · 题库答案 C 电钳</span></div><p>美发服务项目中，电棒烫就是使用专用烫发液、( )，使头发卷曲，增加发型变化。</p></li></ul>
-</details></article><article class="case" id="check-161">
-<h3>按摩穴位数与经脉名单</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-161">
+<header><span class="index-tag">21</span><h3>按摩穴位数与经脉名单</h3></header>
 <p>第 161 题写 26 个且换了督脉穴位，判错。第 197、522 题按 25 个给出各组。第 369 和第 397 题也分别替换了穴位或经脉。</p>
-<div class="ask"><strong>目前可先这样背</strong><p>先按题库正面题记 25 个，并用第 197、522 题校对两组穴位。</p></div>
-<details class="evidence"><summary>原题与答案 · 161、197、369、397、522、136</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>目前可先这样背</strong><p>先按题库正面题记 25 个，并用第 197、522 题校对两组穴位。</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>161、197、369、397、522、136</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q161">第 161 题</a><span>判断 · 题库答案 B 错误</span></div><p>头部按摩的穴位有26个,其中督脉经上有眉冲、目窗、囱会、百会、风府、哑门穴。</p></li><li><div class="evidence-line"><a href="./#q197">第 197 题</a><span>判断 · 题库答案 A 正确</span></div><p>头部按摩的穴位有25个,其中足太阳膀胱经有眉冲、曲差、五处、承光、通天、玉枕、天柱穴。</p></li><li><div class="evidence-line"><a href="./#q369">第 369 题</a><span>判断 · 题库答案 B 错误</span></div><p>头部按摩的穴位有25个,其中足太阳膀胱经有眉冲、曲差、五处、承光、脑空、风池、哑门穴。</p></li><li><div class="evidence-line"><a href="./#q397">第 397 题</a><span>判断 · 题库答案 B 错误</span></div><p>头部按摩涉及到4条经脉: 督脉经、足太阳膀胱经、足少阳胆经①、足阳明胃经及手少阳三焦经。</p></li><li><div class="evidence-line"><a href="./#q522">第 522 题</a><span>单选 · 题库答案 A 神庭、上星</span></div><p>头部按摩的穴位有25个,其中督脉经上有( )、囱会、百会、风府、哑门穴。</p></li><li><div class="evidence-line"><a href="./#q136">第 136 题</a><span>单选 · 题库答案 A 督脉经</span></div><p>头部按摩涉及到4条经脉:( )、足太阳膀胱经、足少阳胆经①、足少阳胆经②、及手少阳三焦经。</p></li></ul>
-</details></article></section><section class="case-section" id="variants"><h2>同题干的答案异写 <span>2 组</span></h2>
-<p class="case-note">按题干去掉标点和空格合并重复题后，直接查到下面两组答案用字不同。</p><article class="case" id="check-158">
-<h3>焕油膏和焗油膏</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+</section><section class="case-section" id="variants"><h2>用字和选项待核对 <span>7 组</span></h2>
+<p class="case-note">前两组是相同题干的不同答案用字。后五组在合并相近问法时发现，可能涉及术语差异或录入错误。</p><article class="case panel" id="check-158">
+<header><span class="index-tag">22</span><h3>焕油膏和焗油膏</h3></header>
 <p>同一题干第 158 题选「焕油膏」，第 457、657 题选「焗油膏」。</p>
-<div class="ask"><strong>请老师确认</strong><p>复习笔记统一写哪个词？这是异写、错别字，还是教材另有区分？</p></div>
-<details class="evidence"><summary>原题与答案 · 158、457、657</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>复习笔记统一写哪个词？这是异写、错别字，还是教材另有区分？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>158、457、657</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q158">第 158 题</a><span>单选 · 题库答案 B 焕油膏</span></div><p>护发用品有各种护发素、( )、修护受损头发使用的发油等。</p></li><li><div class="evidence-line"><a href="./#q457">第 457 题</a><span>单选 · 题库答案 B 焗油膏</span></div><p>护发用品有各种护发素、( )、修护受损头发使用的发油等。</p></li><li><div class="evidence-line"><a href="./#q657">第 657 题</a><span>单选 · 题库答案 B 焗油膏</span></div><p>护发用品有各种护发素、( )、修护受损头发使用的发油等。</p></li></ul>
-</details></article><article class="case" id="check-262">
-<h3>绷紧和张紧</h3>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-262">
+<header><span class="index-tag">23</span><h3>绷紧和张紧</h3></header>
 <p>同一题干第 262 题选「绷紧动作要配合好」，第 862 题选「张紧动作要配合好」。</p>
-<div class="ask"><strong>请老师确认</strong><p>问的是同一个左手配合动作吗？教材和实操口述用哪一个词？</p></div>
-<details class="evidence"><summary>原题与答案 · 262、862</summary>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>问的是同一个左手配合动作吗？教材和实操口述用哪一个词？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>262、862</small></summary>
 <ul><li><div class="evidence-line"><a href="./#q262">第 262 题</a><span>单选 · 题库答案 C 绷紧动作要配合好</span></div><p>修面的质量要求:（1）出手要轻，运刀要快，手腕要灵活；（2）正确掌握剃刀贴近皮肤的角度；（3）( )。</p></li><li><div class="evidence-line"><a href="./#q862">第 862 题</a><span>单选 · 题库答案 C 张紧动作要配合好</span></div><p>修面的质量要求:（1）出手要轻，运刀要快，手腕要灵活；（2）正确掌握剃刀贴近皮肤的角度；（3）( )。</p></li></ul>
-</details></article></section></main>
-<nav class="tabbar" aria-label="复习导航">
-<a href="./"><span aria-hidden="true">▤</span>题库</a>
-<a href="./notes.html" aria-current="page"><span aria-hidden="true">≡</span>提纲</a>
-<a href="./coverage.html"><span aria-hidden="true">▦</span>全量考点</a>
-</nav><script src="./app.js" defer></script>
-</body></html>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-4">
+<header><span class="index-tag">24</span><h3>精剪技巧写「剔剪」还是「削剪」</h3></header>
+<p>第 4 题把「剔剪」直接写在题干中。第 216、415 题补全的名单都用「削剪」。三题还共同出现夹剪、疏剪、滑剪和飘剪。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>教材中精剪技巧的完整名单是什么？剔剪和削剪在这里是两种手法，还是其中一处有录入错误？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>4、216、415</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q4">第 4 题</a><span>单选 · 题库答案 A 夹剪、疏剪、滑剪</span></div><p>精剪的基本技巧有( )、剔剪和飘剪等。</p></li><li><div class="evidence-line"><a href="./#q216">第 216 题</a><span>单选 · 题库答案 B 疏剪、滑剪、削剪</span></div><p>精剪的基本技巧有夹剪、( )和飘剪等。</p></li><li><div class="evidence-line"><a href="./#q415">第 415 题</a><span>单选 · 题库答案 D 滑剪、削剪、飘剪</span></div><p>精剪的基本技巧有夹剪、疏剪、( )等。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-131">
+<header><span class="index-tag">25</span><h3>「棉发」与「绵发」是不是同一类</h3></header>
+<p>第 131 题按软硬和含水量分类，列有「棉发」。第 373 题用「绵发」描述细软、服帖、便于梳理的头发。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>这两个词在教材中指的是同一种发质吗？考试和笔记用哪个字？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>131、373</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q131">第 131 题</a><span>单选 · 题库答案 B 自然卷发</span></div><p>根据头发的软硬性质及含水量等特征，可将头发分为硬发、棉发、油性发、沙性发、( )。</p></li><li><div class="evidence-line"><a href="./#q373">第 373 题</a><span>判断 · 题库答案 A 正确</span></div><p>绵发由于头发细软，比较服帖，便于梳理造型。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-94">
+<header><span class="index-tag">26</span><h3>「本质工作」还是「本职工作」</h3></header>
+<p>第 94 题选项和第 232 题题干都写「做好本质工作」。第 52 题用「热爱本职、认真负责」。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>第 94 和 232 题对应的教材原话是不是「做好本职工作」？如果机考仍显示「本质工作」，该按哪一项作答？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>94、232、52</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q94">第 94 题</a><span>单选 · 题库答案 C 本质工作</span></div><p>提倡美发职业道德,提高美发师素质对于做好( ),树立全社会良好的道德风尚具有重要意义。</p></li><li><div class="evidence-line"><a href="./#q232">第 232 题</a><span>单选 · 题库答案 D 职业道德</span></div><p>提倡美发( ),提高美发师素质对于做好本质工作,树立全社会良好的道德风尚具有重要意义。</p></li><li><div class="evidence-line"><a href="./#q52">第 52 题</a><span>单选 · 题库答案 B 热爱本职、认真负责</span></div><p>美发师职业道德的主要行为规范是( )，积极主动、热情服务，举止文明、谦虚谨慎。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-605">
+<header><span class="index-tag">27</span><h3>全部推齿对应的推法叫什么</h3></header>
+<p>第 605 题问利用全部推齿的推法，题库选 C「满口推前法」。第 165 题又列出满推、半推、角推三种。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>这里对应的术语是满推、满口推剪法还是其他写法？第 605 题的「前」字是否录错？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>605、165</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q605">第 605 题</a><span>单选 · 题库答案 C 满口推前法</span></div><p>利用全部推齿推剪头发的方法是（ ）</p></li><li><div class="evidence-line"><a href="./#q165">第 165 题</a><span>判断 · 题库答案 A 正确</span></div><p>使用电推子的方法有满推、半推和角推之分。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+<article class="case panel" id="check-611">
+<header><span class="index-tag">28</span><h3>「硬砍」是什么发质要素</h3></header>
+<p>第 611 题问剪发设计应考虑的发质要素，题库选 A「硬砍」，B 项也有生僻字串。第 131 题提到头发的软硬性质。</p>
+<div class="ask"><strong><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bubble"/></svg>请老师确认</strong><p>能否核对第 611 题的原稿和正确选项？「硬砍」是否本来指软硬，或有其他术语？</p></div>
+<details class="evidence"><summary><span>原题与答案</span><small>611、131</small></summary>
+<ul><li><div class="evidence-line"><a href="./#q611">第 611 题</a><span>单选 · 题库答案 A 硬砍</span></div><p>剪发设计必须考虑发质的（ ）这一要素。</p></li><li><div class="evidence-line"><a href="./#q131">第 131 题</a><span>单选 · 题库答案 B 自然卷发</span></div><p>根据头发的软硬性质及含水量等特征，可将头发分为硬发、棉发、油性发、沙性发、( )。</p></li></ul>
+</details><button class="verified" type="button" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#tick"/></svg><span>标为已核对</span></button></article>
+</section>
+<footer>原题答案按考试宝题库照录 · 2026-12-19</footer>
+    </div>
+  </div>
+  </main>
+  <button type="button" class="back-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#up"/></svg></button>
+  <script src="./app.js" defer></script>
+  <script src="./study.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,10 @@
 const cachePrefix = 'hairdressing-review:' + new URL(self.registration.scope).pathname + ':';
-const cacheName = cachePrefix + 'v5';
+const cacheName = cachePrefix + 'v12';
 const paths = [
   './', './index.html', './notes.html', './coverage.html', './review.html', './questions.json',
-  './app.css', './coverage.css', './app.js', './bank.js', './coverage.js',
+  './app.css', './bank.css', './study.css', './coverage.css',
+  './app.js', './bank.js', './coverage.js', './study.js',
+  './art/hair.webp', './art/study.webp', './icons/ui.svg', './icons/mark.svg',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 const assets = new Set(paths.map(path => new URL(path, self.registration.scope).href));

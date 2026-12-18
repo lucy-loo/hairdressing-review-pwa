@@ -1,49 +1,112 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#153d31">
-<title>美发师五级题库</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-<link rel="stylesheet" href="./app.css"></head>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>理论题库 · 美发师五级</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="./bank.css">
+</head>
 <body class="app-layout bank-page">
-<a class="skip-link" href="#main">跳到内容</a>
-<header class="appbar"><a class="app-brand" href="./"><span class="app-mark" aria-hidden="true">剪</span>美发师五级</a>
-<div class="app-actions"><span data-offline-status aria-live="polite">复习资料</span>
-<button class="install-button" type="button" data-install hidden>安装</button></div></header>
-<dialog class="install-dialog" id="install-help" aria-labelledby="install-title">
-<h2 id="install-title">添加到手机桌面</h2>
-<p>安卓 Chrome 可在浏览器菜单里选择「安装应用」或「添加到主屏幕」。</p>
-<p>iPhone Safari 可点分享，再选「添加到主屏幕」。</p>
-<form method="dialog"><button type="submit">知道了</button></form></dialog>
-<main class="app-main" id="main">
-  <header class="bank-intro">
-    <h1>美发师五级题库</h1>
-    <p>1,000 道原题 · 800 道单选 · 200 道判断</p>
-  </header>
-  <section class="bank-tools" aria-label="搜索并筛选试题">
-    <form id="bank-search-form" class="bank-search" role="search">
-      <label for="bank-search" class="visually-hidden">搜索题干、选项或题号</label>
-      <input id="bank-search" type="search" placeholder="搜索题干、选项，或输入题号" autocomplete="off" enterkeyhint="search">
-      <button class="search-submit" type="submit">搜索</button>
-    </form>
-    <div class="bank-filter">
-      <div class="kind-filter" aria-label="题型">
-        <button type="button" data-kind="" aria-pressed="true">全部</button>
-        <button type="button" data-kind="单选" aria-pressed="false">单选</button>
-        <button type="button" data-kind="判断" aria-pressed="false">判断</button>
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="appbar">
+    <div class="wrap appbar-inner">
+      <a class="app-brand" href="./"><img src="./icons/mark.svg" width="36" height="36" alt="">美发师五级</a>
+      <nav class="tabbar" aria-label="复习导航">
+        <a href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#bank"/></svg><span class="desktop-name">题库练习</span><span class="mobile-name">题库</span></a>
+        <a href="./notes.html"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#book"/></svg><span class="desktop-name">复习提纲</span><span class="mobile-name">提纲</span></a>
+        <a href="./coverage.html"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#layers"/></svg><span class="desktop-name">全量考点</span><span class="mobile-name">考点</span></a>
+        <a href="./review.html"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#ask"/></svg><span class="desktop-name">待核对</span><span class="mobile-name">待核对</span></a>
+      </nav>
+      <div class="app-actions">
+        <span class="offline-indicator"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#offline"/></svg><span data-offline-status aria-live="polite">复习资料</span></span>
+        <button class="install-button" type="button" data-install hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#download"/></svg>安装<span>应用</span></button>
       </div>
-      <label class="answer-option"><input type="checkbox" id="show-answers">显示答案</label>
     </div>
-  </section>
-  <p id="bank-results" role="status" class="bank-results">正在打开题库…</p>
-  <section id="questions" aria-label="试题列表"></section>
-  <nav class="pager" aria-label="题库分页" hidden>
-    <button type="button" data-page="previous">上一页</button><span id="page-number"></span><button type="button" data-page="next">下一页</button>
-  </nav>
-  <noscript><p>请启用浏览器的 JavaScript 查看原题。</p></noscript>
-</main>
-<nav class="tabbar" aria-label="复习导航"><a href="./" aria-current="page"><span aria-hidden="true">▤</span>题库</a><a href="./notes.html"><span aria-hidden="true">≡</span>提纲</a><a href="./coverage.html"><span aria-hidden="true">▦</span>全量考点</a></nav>
-<script src="./app.js" defer></script><script src="./bank.js" defer></script>
-</body></html>
+  </header>
+  <dialog class="install-dialog" id="install-help" aria-labelledby="install-title">
+    <img src="./icons/mark.svg" width="46" height="46" alt="">
+    <h2 id="install-title">添加到手机桌面</h2>
+    <p>安卓用户在 Chrome 菜单里选择「安装应用」或「添加到主屏幕」。</p>
+    <p>iPhone 用户在 Safari 里点分享，再选「添加到主屏幕」。</p>
+    <form method="dialog"><button class="primary" type="submit">知道了</button></form>
+  </dialog>
+  <main class="wrap app-main" id="main">
+    <header class="masthead">
+      <div class="mast-copy">
+        <h1>理论题库</h1>
+        <p><span class="total"><b>1,000</b> 道原题</span><span><b>800</b> 单选</span><i></i><span><b>200</b> 判断</span></p>
+      </div>
+      <img class="hair-art" src="./art/hair.webp" fetchpriority="high" alt="">
+    </header>
+    <div class="split bank-body">
+      <div class="question-column">
+        <section class="bank-tools" aria-label="搜索并筛选试题">
+          <form id="bank-search-form" class="bank-search" role="search">
+            <div class="search-box">
+            <label for="bank-search" class="visually-hidden">搜索题号、题干或选项</label>
+            <button class="search-submit" type="submit" aria-label="搜索"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#search"/></svg></button>
+            <input id="bank-search" type="search" placeholder="搜索题号、题干或选项" autocomplete="off" enterkeyhint="search" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+            <button class="show-sheet" type="button" aria-haspopup="dialog" aria-controls="sheet-dialog"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#grid"/></svg>答题卡</button>
+          </form>
+          <div class="bank-filter">
+            <div class="kind-filter" role="group" aria-label="题目筛选">
+              <button type="button" data-kind="" aria-pressed="true">全部</button>
+              <button type="button" data-kind="单选" aria-pressed="false">单选</button>
+              <button type="button" data-kind="判断" aria-pressed="false">判断</button>
+              <button type="button" data-kind="收藏" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#star"/></svg>收藏</button>
+            </div>
+            <label class="answer-option">显示答案<input type="checkbox" id="show-answers" role="switch"></label>
+          </div>
+        </section>
+        <p id="bank-results" role="status" class="bank-results">正在打开题库…</p>
+        <section id="questions" aria-label="试题列表"></section>
+        <nav class="pager" aria-label="题库分页" hidden>
+          <button type="button" data-page="previous"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#back"/></svg>上一页</button>
+          <span id="page-number"></span>
+          <button type="button" data-page="next">下一页<svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#forward"/></svg></button>
+        </nav>
+        <noscript><p>请启用浏览器的 JavaScript 查看原题。</p></noscript>
+      </div>
+      <aside class="bank-rail">
+        <div class="rail-sticky">
+          <div id="sheet-dock">
+            <section class="answer-sheet panel" aria-labelledby="sheet-title">
+              <header>
+                <h2 id="sheet-title"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#grid"/></svg>答题卡</h2>
+                <button class="close-sheet" aria-label="关闭答题卡" type="button"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#cross"/></svg></button>
+              </header>
+              <div class="sheet-range">
+                <span id="range-label"></span>
+                <label class="select-box">
+                  <select id="goto-page" aria-label="切换题库页码"></select><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#down"/></svg>
+                </label>
+              </div>
+              <div id="jump-grid" role="group" aria-label="跳到本页指定试题"></div>
+              <div class="sheet-key"><span>未答</span><span>答对</span><span>答错</span></div>
+              <div class="sheet-pager">
+                <button type="button" data-page="previous"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#back"/></svg>上一页</button>
+                <button type="button" data-page="next">下一页<svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#forward"/></svg></button>
+              </div>
+            </section>
+          </div>
+          <div class="study-links panel">
+            <a href="./notes.html#quick"><span class="symbol amber"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#flash"/></svg></span><span>考前六组<small>17 条速记问答</small></span><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#forward"/></svg></a>
+            <a href="./review.html"><span class="symbol blue"><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#ask"/></svg></span><span>待核对清单<small>9 组优先请老师确认</small></span><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#forward"/></svg></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <dialog id="sheet-dialog" aria-labelledby="sheet-title"></dialog>
+  </main>
+  <button type="button" class="back-top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="./icons/ui.svg#up"/></svg></button>
+  <script src="./app.js" defer></script>
+  <script src="./bank.js" defer></script>
+</body>
+</html>

@@ -2,13 +2,13 @@
   "id": "./",
   "name": "美发师五级复习",
   "short_name": "美发复习",
-  "description": "美发师五级原题、图解提纲和全量考点",
+  "description": "美发师五级理论题库、图解提纲、全量考点和待核对清单",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6f3",
-  "theme_color": "#153d31",
+  "background_color": "#f6f7fb",
+  "theme_color": "#ffffff",
   "icons": [
     {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
     {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
